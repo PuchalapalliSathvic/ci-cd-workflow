@@ -43,7 +43,7 @@ def list_tasks():
         return
     print("\n--- Your To-Do List ---")
     for task in tasks:
-        status = "✓" if task["done"] else "○"
+        status = "✓" if task["done"] is True else "○"
         print(f"  [{status}] {task['id']}. {task['title']}  ({task['created_at']})")
     print(f"\nTotal: {len(tasks)} task(s)")
 
@@ -74,7 +74,6 @@ def delete_task(task_id):
 def main():
     """Main entry point — simple CLI."""
     args = sys.argv[1:]
-
     if not args:
         print("Usage:")
         print("  python app.py add 'task title'")
@@ -82,9 +81,7 @@ def main():
         print("  python app.py done <id>")
         print("  python app.py delete <id>")
         return
-
     command = args[0]
-
     if command == "add" and len(args) > 1:
         add_task(args[1])
     elif command == "list":
